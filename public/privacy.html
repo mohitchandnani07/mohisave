@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Privacy Policy – MohiSave</title>
+  <meta name="description" content="MohiSave Privacy Policy explaining zero persistent video storage, encrypted HTTP-only OAuth cookies, and local-only download history." />
+  <meta name="theme-color" content="#8B5CF6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body data-page="privacy">
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--purple"></div>
+    <div class="ambient-orb ambient-orb--pink"></div>
+    <div class="ambient-orb ambient-orb--blue"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/index.html" class="brand">
+        <img src="/assets/icons/logo.svg" alt="MohiSave" class="brand__logo" width="42" height="42" />
+        <span class="brand__text">
+          <span class="brand__name">MohiSave</span>
+          <span class="brand__tagline">Save Your Moments, Your Way.</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="/index.html" class="nav-link">Home</a>
+        <a href="/how-it-works.html" class="nav-link">How to Use</a>
+        <a href="/about.html" class="nav-link">About</a>
+        <a href="/privacy.html" class="nav-link is-active">Privacy</a>
+        <a href="/contact.html" class="nav-link">Contact</a>
+        <a href="/terms.html" class="nav-link">Terms</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" id="shareSiteBtn" class="btn btn-glass btn-icon" aria-label="Share MohiSave">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+        </button>
+        <button type="button" id="themeToggleBtn" class="btn btn-glass btn-icon" aria-label="Toggle theme">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <div class="glass-card page-hero__card">
+        <div class="hero-badge"><span class="hero-badge__dot"></span><span>Privacy First</span></div>
+        <h1 class="page-hero__title">Privacy <span class="gradient-text">Policy</span></h1>
+        <p class="page-hero__lead">Last updated: December 2026. How MohiSave handles URLs, authorization tokens, streaming downloads, and local browser storage.</p>
+      </div>
+    </section>
+
+    <article class="glass-card prose-card">
+      <h2>1. Zero Permanent Media Storage</h2>
+      <p>
+        MohiSave does not archive, index, or permanently store Instagram videos, Reels, thumbnails, or user-submitted URLs in any server database. Media streams directly from authorized media origins to your browser using short-lived signed tokens. Any temporary system files created during processing are automatically deleted on a strict expiry schedule.
+      </p>
+
+      <h2>2. Optional Instagram Authorization Sessions</h2>
+      <p>
+        When you choose to connect your Instagram Professional account via Official Instagram Login or enter a Graph API User Access Token, your token is encrypted with AES-256-GCM inside an <code>HttpOnly</code>, <code>SameSite=Lax</code> cookie so browser scripts cannot expose it. You may revoke and erase this session cookie anytime by tapping <strong>Disconnect</strong>.
+      </p>
+
+      <h2>3. Local Download History</h2>
+      <p>
+        Recent download history and theme preferences are stored exclusively inside your browser's local storage (<code>localStorage</code>). MohiSave never transmits your local history list to our servers, and you can delete individual items or clear your entire history in one tap.
+      </p>
+
+      <h2>4. Rate Limiting &amp; Security Telemetry</h2>
+      <p>
+        To protect service stability and comply with authorized API limits, our Express server applies standard IP-based rate limiting in memory and enforces strict HTTPS/SSRF validation on all external requests.
+      </p>
+
+      <h2>5. Contact Forms</h2>
+      <p>
+        Information you voluntarily submit through our <a href="/contact.html">Contact Us</a> page (name, email, subject, and message) is used solely to reply to your support or rights inquiry.
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top: 0; border-top: 0; padding-top: 0;">
+        <span>© <span class="js-year"></span> MohiSave — Save Your Moments, Your Way.</span>
+        <div class="auth-panel__controls">
+          <a href="/about.html" class="nav-link">About</a>
+          <a href="/terms.html" class="nav-link">Terms</a>
+          <a href="/contact.html" class="nav-link">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="bottom-nav" aria-label="Mobile Navigation">
+    <a href="/index.html" class="bottom-nav__item">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="/how-it-works.html" class="bottom-nav__item">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span>Guide</span>
+    </a>
+    <a href="/about.html" class="bottom-nav__item">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      <span>About</span>
+    </a>
+    <a href="/contact.html" class="bottom-nav__item">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      <span>Contact</span>
+    </a>
+    <button type="button" id="mobileMoreBtn" class="bottom-nav__item is-active">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg>
+      <span>More</span>
+    </button>
+  </nav>
+
+  <div id="mobileMoreSheet" class="mobile-more-sheet" role="dialog" aria-modal="true" aria-label="More Menu">
+    <div class="mobile-more-sheet__panel">
+      <div class="section-header" style="margin-bottom: 6px;">
+        <strong>MohiSave Menu</strong>
+        <button type="button" id="closeMoreSheetBtn" class="btn btn-ghost btn-sm">Close</button>
+      </div>
+      <a href="/privacy.html" class="btn btn-glass">Privacy Policy</a>
+      <a href="/terms.html" class="btn btn-glass">Terms &amp; Conditions</a>
+      <button type="button" class="btn btn-glass js-copy-site">Copy Website Link</button>
+      <button type="button" class="btn btn-primary js-share-site">Share MohiSave</button>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <script src="/js/app.js" defer></script>
+</body>
+</html>

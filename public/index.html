@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MohiSave – Download Instagram Videos | Save Your Moments, Your Way.</title>
+  <meta name="description" content="MohiSave — Save Your Moments, Your Way. A fast, mobile-first web app to preview and download Instagram Reels and videos you own or are authorized to save." />
+  <meta name="theme-color" content="#8B5CF6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MohiSave" />
+  <meta property="og:title" content="MohiSave – Instagram Video Downloader" />
+  <meta property="og:description" content="Save Your Moments, Your Way." />
+  <meta property="og:type" content="website" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="apple-touch-startup-image" href="/assets/icons/splash-screen.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body data-page="home">
+  <!-- App Splash Screen -->
+  <div id="appSplash" class="app-splash is-hidden" aria-hidden="true">
+    <img src="/assets/icons/logo.svg" alt="MohiSave logo" width="76" height="76" />
+    <div class="app-splash__title">MohiSave</div>
+    <div class="app-splash__sub">Save Your Moments, Your Way.</div>
+  </div>
+
+  <!-- Ambient Gradient Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--purple"></div>
+    <div class="ambient-orb ambient-orb--pink"></div>
+    <div class="ambient-orb ambient-orb--blue"></div>
+  </div>
+
+  <!-- Sticky Glass Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/index.html" class="brand" aria-label="MohiSave Home">
+        <img src="/assets/icons/logo.svg" alt="MohiSave" class="brand__logo" width="42" height="42" />
+        <span class="brand__text">
+          <span class="brand__name">MohiSave</span>
+          <span class="brand__tagline">Save Your Moments, Your Way.</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="/index.html" class="nav-link is-active">Home</a>
+        <a href="/how-it-works.html" class="nav-link">How to Use</a>
+        <a href="/about.html" class="nav-link">About</a>
+        <a href="/privacy.html" class="nav-link">Privacy</a>
+        <a href="/contact.html" class="nav-link">Contact</a>
+        <a href="/terms.html" class="nav-link">Terms</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="installAppBtnHeader" class="btn btn-glass btn-sm" hidden aria-label="Install MohiSave App">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+          <span>Install</span>
+        </button>
+        <button type="button" id="shareSiteBtn" class="btn btn-glass btn-icon" aria-label="Share MohiSave" title="Share MohiSave">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+        </button>
+        <button type="button" id="themeToggleBtn" class="btn btn-glass btn-icon" aria-label="Toggle Light or Dark Mode" title="Toggle theme">
+          <svg class="icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <!-- PWA Add to Home Screen Banner -->
+      <div id="installBanner" class="install-banner" role="region" aria-label="Install MohiSave App">
+        <div class="install-banner__info">
+          <img src="/assets/icons/icon-192.png" alt="MohiSave Icon" width="38" height="38" />
+          <div>
+            <div class="install-banner__title">Add MohiSave to Home Screen</div>
+            <div class="install-banner__desc">Fast app-like experience right from your phone.</div>
+          </div>
+        </div>
+        <div class="auth-panel__controls">
+          <button type="button" id="installAppBtnBanner" class="btn btn-primary btn-sm">Install App</button>
+          <button type="button" id="dismissInstallBtn" class="btn btn-ghost btn-sm" aria-label="Dismiss install banner">Later</button>
+        </div>
+      </div>
+
+      <!-- Hero & Video Analyzer -->
+      <section class="hero" aria-labelledby="heroHeading">
+        <div class="hero-badge">
+          <span class="hero-badge__dot" aria-hidden="true"></span>
+          <span>Authorized Creator &amp; Public Media Saver</span>
+        </div>
+        <h1 id="heroHeading" class="hero__title">
+          <span class="gradient-text">Download Instagram Videos</span>
+        </h1>
+        <p class="hero__subtitle">Save Your Moments, Your Way.</p>
+        <p class="hero__desc">
+          Paste an Instagram Reel, Video, or Post URL you own or are authorized to save. MohiSave verifies authorized sources, shows only real available qualities and file sizes, and streams cleanly to your device.
+        </p>
+
+        <!-- Primary Analyzer Card -->
+        <div class="glass-card analyzer-card">
+          <form id="analyzeForm" class="url-form" novalidate>
+            <label for="urlInput" class="sr-only">Instagram Reel or Video URL</label>
+            <div class="url-input-wrap">
+              <svg class="icon url-input-wrap__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/>
+                <path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/>
+              </svg>
+              <input
+                id="urlInput"
+                name="url"
+                type="url"
+                inputmode="url"
+                autocomplete="off"
+                spellcheck="false"
+                class="url-input"
+                placeholder="Paste Instagram Reel, Post, or Video URL (e.g. https://www.instagram.com/reel/...)"
+                aria-describedby="urlHelperText"
+                required
+              />
+            </div>
+
+            <div class="url-actions-row">
+              <button type="button" id="pasteBtn" class="btn btn-glass">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                <span>Paste URL</span>
+              </button>
+              <button type="button" id="clearBtn" class="btn btn-glass">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                <span>Clear URL</span>
+              </button>
+              <button type="submit" id="analyzeBtn" class="btn btn-primary btn-lg btn-analyze">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+                <span id="analyzeBtnText">Analyze Video</span>
+                <span id="analyzeSpinner" class="spinner" hidden aria-hidden="true"></span>
+              </button>
+            </div>
+          </form>
+
+          <div id="statusAlert" class="status-alert" role="status" aria-live="polite"></div>
+
+          <div class="quick-chips" id="urlHelperText">
+            <div class="chip-list">
+              <span class="chip">Reels &amp; Posts</span>
+              <span class="chip">Real Quality &amp; File Size</span>
+              <span class="chip">Pause &amp; Resume Streaming</span>
+              <span class="chip">Authorized Sources Only</span>
+            </div>
+            <button type="button" id="copySiteLinkInline" class="btn btn-ghost btn-sm">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 17l4 4 4-4m-4-5v9"/><path d="M20.88 18.09A5 5 0 0018 9h-1.26A8 8 0 103 16.29"/></svg>
+              <span>Copy Website Link</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Authorized Creator Connection Panel -->
+        <div id="authPanel" class="glass-card auth-panel" style="text-align: left;">
+          <div class="auth-panel__row">
+            <div>
+              <div class="auth-panel__title">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span id="authStatusTitle">Authorization &amp; Source Status</span>
+              </div>
+              <div id="authStatusDesc" class="auth-panel__sub">
+                Checking configured authorized sources...
+              </div>
+            </div>
+            <div class="auth-panel__controls">
+              <a href="/api/auth/instagram" id="oauthConnectBtn" class="btn btn-primary btn-sm" hidden>
+                Connect Instagram Account
+              </a>
+              <button type="button" id="toggleTokenBtn" class="btn btn-glass btn-sm">
+                Use Graph API Token
+              </button>
+              <button type="button" id="loadMyMediaBtn" class="btn btn-glass btn-sm" hidden>
+                My Instagram Videos
+              </button>
+              <button type="button" id="logoutBtn" class="btn btn-danger btn-sm" hidden>
+                Disconnect
+              </button>
+            </div>
+          </div>
+
+          <form id="tokenForm" class="token-box" novalidate>
+            <label for="graphTokenInput" class="sr-only">Official Instagram Graph API Access Token</label>
+            <input
+              id="graphTokenInput"
+              type="password"
+              class="field-input"
+              placeholder="Paste your official Instagram Graph API User Access Token (Creator/Business)"
+              autocomplete="off"
+            />
+            <button type="submit" id="saveTokenBtn" class="btn btn-primary">Connect Token</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Loading Skeletons -->
+      <section id="skeletonSection" class="glass-card skeleton-section" aria-label="Loading video analysis">
+        <div class="skeleton-grid">
+          <div class="skeleton" style="height: 290px;"></div>
+          <div style="display: grid; gap: 12px; align-content: start;">
+            <div class="skeleton" style="height: 26px; width: 45%;"></div>
+            <div class="skeleton" style="height: 24px; width: 90%;"></div>
+            <div class="skeleton" style="height: 18px; width: 70%;"></div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 8px;">
+              <div class="skeleton" style="height: 108px;"></div>
+              <div class="skeleton" style="height: 108px;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Video Preview & Quality Results -->
+      <section id="resultSection" class="glass-card result-section" aria-live="polite" aria-label="Video preview and download options">
+        <div class="preview-layout">
+          <div id="previewMediaBox" class="preview-media-box">
+            <div class="preview-placeholder">Preview appears here when permitted by the authorized source.</div>
+          </div>
+
+          <div>
+            <div id="mediaBadges" class="media-meta__header"></div>
+            <h2 id="mediaTitle" class="media-meta__title">Video Ready</h2>
+            <p id="mediaSub" class="media-meta__sub"></p>
+
+            <div class="media-meta__actions">
+              <button type="button" id="copySourceUrlBtn" class="btn btn-glass btn-sm">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                <span>Copy URL</span>
+              </button>
+              <button type="button" id="shareResultBtn" class="btn btn-glass btn-sm">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+                <span>Share</span>
+              </button>
+            </div>
+
+            <div id="oembedContainer" class="oembed-container" hidden></div>
+            <div id="resultNotice" class="status-alert" style="margin-top: 8px;"></div>
+          </div>
+        </div>
+
+        <div id="qualitiesWrapper" hidden>
+          <div class="qualities-heading">
+            <span>Available Video Qualities</span>
+            <div class="auth-panel__controls">
+              <button type="button" id="queueAllClipsBtn" class="btn btn-glass btn-sm" hidden>Download All Clips</button>
+              <span id="qualityCountBadge" class="pill"></span>
+            </div>
+          </div>
+          <div id="qualityGrid" class="quality-grid"></div>
+        </div>
+      </section>
+
+      <!-- Smart Download Manager -->
+      <section id="downloadManagerSection" class="glass-card download-manager" aria-label="Smart Download Manager">
+        <div class="dm-header">
+          <div>
+            <h3>Smart Download Manager</h3>
+            <div class="auth-panel__sub">Live speed, progress, pause/resume (when range-supported), and retry</div>
+          </div>
+          <button type="button" id="clearFinishedDownloadsBtn" class="btn btn-ghost btn-sm">Clear Completed</button>
+        </div>
+        <div id="downloadList" class="dm-list"></div>
+      </section>
+
+      <!-- Connected Account Media Drawer -->
+      <section id="myMediaSection" class="glass-card my-media-section" aria-label="Your Connected Instagram Videos">
+        <div class="section-header" style="margin-bottom: 6px;">
+          <div>
+            <h2 class="section-title" style="font-size: 1.15rem;">Your Authorized Instagram Videos</h2>
+            <p class="section-sub" style="font-size: 0.84rem;">Tap any of your Reels or videos below to inspect and download.</p>
+          </div>
+          <button type="button" id="closeMyMediaBtn" class="btn btn-ghost btn-sm">Hide</button>
+        </div>
+        <div id="myMediaGrid" class="my-media-grid"></div>
+      </section>
+
+      <!-- Highlights Section -->
+      <section class="section" aria-labelledby="featuresHeading">
+        <div class="section-header">
+          <div>
+            <h2 id="featuresHeading" class="section-title">Designed for Speed, Trust &amp; Mobile Flow</h2>
+            <p class="section-sub">Built from the ground up with real-time verification and zero fabricated options.</p>
+          </div>
+        </div>
+        <div class="features-grid">
+          <article class="glass-card feature-card">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <h3>Authorized &amp; Transparent</h3>
+            <p>Respects Instagram account protections and creator rights. Never scraps private content or displays fake download links.</p>
+          </article>
+          <article class="glass-card feature-card">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </div>
+            <h3>Smart Download Manager</h3>
+            <p>Stream large MP4 videos cleanly with live percentage, speed meter, HTTP Range pause/resume, and automatic retry controls.</p>
+          </article>
+          <article class="glass-card feature-card">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </div>
+            <h3>Mobile App (PWA)</h3>
+            <p>Install MohiSave onto iOS or Android Home Screens for instant launch, splash screen, thumb-friendly bottom nav, and dark mode.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Local Recent Download History -->
+      <section id="historySection" class="section" aria-labelledby="historyHeading">
+        <div class="glass-card history-card">
+          <div class="section-header">
+            <div>
+              <h2 id="historyHeading" class="section-title" style="font-size: 1.25rem;">Recent Download History</h2>
+              <p class="section-sub" style="font-size: 0.85rem;">Stored privately on your device only — never uploaded to a database.</p>
+            </div>
+            <button type="button" id="clearHistoryBtn" class="btn btn-danger btn-sm">Clear History</button>
+          </div>
+          <div id="historyList" class="history-list"></div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section id="faqSection" class="section" aria-labelledby="faqHeading">
+        <div class="section-header">
+          <div>
+            <h2 id="faqHeading" class="section-title">Frequently Asked Questions</h2>
+            <p class="section-sub">Quick answers about authorized saving, video qualities, and mobile support.</p>
+          </div>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Which Instagram videos can I save with MohiSave?</summary>
+            <div class="faq-item__body">
+              MohiSave lets you analyze and download Reels and videos that you own (by connecting your Instagram Professional account via official Instagram Login or a Graph API token) or content accessible through a configured authorized media API or Meta oEmbed source. Private or restricted accounts are never bypassed.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Why do some videos only show Original Quality while others show 1080p or 720p?</summary>
+            <div class="faq-item__body">
+              MohiSave strictly reads the actual files returned and verified by the authorized source. We never invent fake 4K/1080p buttons or estimated file sizes—every quality card displays real probed format, resolution, and byte size.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>How do Pause and Resume work in the Smart Download Manager?</summary>
+            <div class="faq-item__body">
+              When the upstream media server supports HTTP byte-range requests (<code>Accept-Ranges: bytes</code>), MohiSave pauses your active stream cleanly and resumes from the exact downloaded byte offset without losing progress.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Can I install MohiSave like an app on my phone?</summary>
+            <div class="faq-item__body">
+              Yes! MohiSave is a full Progressive Web App (PWA). Tap <strong>Install</strong> on Android/Chrome or use <strong>Share → Add to Home Screen</strong> in Safari on iPhone/iPad for a standalone mobile experience.
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="/index.html" class="brand">
+            <img src="/assets/icons/logo.svg" alt="MohiSave" class="brand__logo" width="40" height="40" />
+            <span class="brand__text">
+              <span class="brand__name">MohiSave</span>
+              <span class="brand__tagline">Save Your Moments, Your Way.</span>
+            </span>
+          </a>
+          <p class="section-sub" style="margin-top: 12px; max-width: 340px;">
+            Modern, mobile-first Instagram video saving built on official authorization, verified media metadata, and fast streaming.
+          </p>
+          <div class="auth-panel__controls" style="margin-top: 14px;">
+            <button type="button" class="btn btn-glass btn-sm js-copy-site">Copy Website Link</button>
+            <button type="button" class="btn btn-glass btn-sm js-share-site">Share Website</button>
+          </div>
+        </div>
+        <div>
+          <h3 style="margin: 0 0 12px; font-size: 0.95rem;">Explore</h3>
+          <ul class="footer-links">
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/how-it-works.html">How to Use</a></li>
+            <li><a href="/about.html">About MohiSave</a></li>
+            <li><a href="/contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 style="margin: 0 0 12px; font-size: 0.95rem;">Legal &amp; Trust</h3>
+          <ul class="footer-links">
+            <li><a href="/privacy.html">Privacy Policy</a></li>
+            <li><a href="/terms.html">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span class="js-year"></span> MohiSave. All rights reserved.</span>
+        <span>Not affiliated with Instagram or Meta Platforms, Inc.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Mobile Navigation">
+    <a href="/index.html" class="bottom-nav__item is-active">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="/how-it-works.html" class="bottom-nav__item">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span>Guide</span>
+    </a>
+    <a href="/index.html#historySection" class="bottom-nav__item">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+      <span>History</span>
+    </a>
+    <a href="/contact.html" class="bottom-nav__item">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      <span>Contact</span>
+    </a>
+    <button type="button" id="mobileMoreBtn" class="bottom-nav__item" aria-label="More pages and options">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg>
+      <span>More</span>
+    </button>
+  </nav>
+
+  <!-- Mobile More Sheet -->
+  <div id="mobileMoreSheet" class="mobile-more-sheet" role="dialog" aria-modal="true" aria-label="More Menu">
+    <div class="mobile-more-sheet__panel">
+      <div class="section-header" style="margin-bottom: 6px;">
+        <strong>MohiSave Menu</strong>
+        <button type="button" id="closeMoreSheetBtn" class="btn btn-ghost btn-sm">Close</button>
+      </div>
+      <a href="/about.html" class="btn btn-glass">About MohiSave</a>
+      <a href="/privacy.html" class="btn btn-glass">Privacy Policy</a>
+      <a href="/terms.html" class="btn btn-glass">Terms &amp; Conditions</a>
+      <button type="button" class="btn btn-glass js-copy-site">Copy Website Link</button>
+      <button type="button" class="btn btn-primary js-share-site">Share MohiSave</button>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="/js/app.js" defer></script>
+  <script src="/js/download-manager.js" defer></script>
+  <script src="/js/home.js" defer></script>
+  <script>
+  atOptions = {
+    'key' : 'c084b44b664a42f62df48833697df922',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bicea.org/22/c084b44b664a42f62df48833697df922"></script>
+</body>
+</html>

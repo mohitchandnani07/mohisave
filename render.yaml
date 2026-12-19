@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: mohisave
+    env: node
+    plan: free
+    buildCommand: npm install && npm run generate-icons
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ALLOW_USER_GRAPH_TOKEN
+        value: "true"
+      - key: MAX_FILE_SIZE_MB
+        value: "250"

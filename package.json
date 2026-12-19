@@ -1,0 +1,34 @@
+{
+  "name": "mohisave",
+  "version": "1.0.0",
+  "description": "MohiSave — Save Your Moments, Your Way. Authorized Instagram Reel & Video Downloader web application built with Node.js, Express.js, and modern PWA UI.",
+  "main": "src/server.js",
+  "type": "module",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "generate-icons": "node scripts/generate-icons.js",
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "mohisave",
+    "instagram",
+    "video-downloader",
+    "reels",
+    "pwa",
+    "express",
+    "nodejs"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0"
+  }
+}

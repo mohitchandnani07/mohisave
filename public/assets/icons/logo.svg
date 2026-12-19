@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="MohiSave Logo">
+  <defs>
+    <linearGradient id="mohisave-grad" x1="8" y1="8" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="52%" stop-color="#EC4899"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+    <linearGradient id="mohisave-shine" x1="20" y1="10" x2="100" y2="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft-shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#4C1D95" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <rect x="6" y="6" width="108" height="108" rx="30" fill="url(#mohisave-grad)" filter="url(#soft-shadow)"/>
+  <rect x="8" y="8" width="104" height="104" rx="28" fill="url(#mohisave-shine)" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1.5"/>
+  <!-- Stylized M with integrated central download stem -->
+  <path d="M29 82V39C29 35.6863 31.6863 33 35 33C37.1369 33 39.1128 34.1368 40.1872 35.9839L60 66.5L79.8128 35.9839C80.8872 34.1368 82.8631 33 85 33C88.3137 33 91 35.6863 91 39V82" stroke="#FFFFFF" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Download arrow head integrated cleanly below M center -->
+  <path d="M60 44V74M60 74L49.5 63.5M60 74L70.5 63.5" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sleek dock bar -->
+  <path d="M40 90H80" stroke="#FFFFFF" stroke-opacity="0.92" stroke-width="6.5" stroke-linecap="round"/>
+</svg>
